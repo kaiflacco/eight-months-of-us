@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight Months of Us · Kyle &amp; Sepy</title>
+<style>@font-face{font-family:"Spotify Mix UI";font-weight:400;font-display:swap;src:url(media/64dff2e81de9d88a.woff2) format("woff2")}
+@font-face{font-family:"Spotify Mix UI";font-weight:700;font-display:swap;src:url(media/676e1bb90919ec29.woff2) format("woff2")}
+@font-face{font-family:"Spotify Mix Title";font-weight:100 950;font-display:swap;src:url(media/7c7751a767df954b.woff2) format("woff2")}
+:root { color-scheme: light; --ink:#242018; --muted:#615a4f; --paper:#f8f5ef; --line:#dbd4c8; --accent:#794237; --sans:"Spotify Mix UI",system-ui,sans-serif; }
+* { box-sizing:border-box }
+body { margin:0; background:#e8e2d7; color:var(--ink); font:16px/1.55 var(--sans); }
+main { width:min(100%,480px); min-height:100svh; margin:auto; background:var(--paper); box-shadow:0 0 42px #30241618; }
+[hidden] { display:none!important }
+section { min-height:100svh; padding:84px clamp(22px,7vw,37px) calc(103px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:17px; }
+section[style] { --accent:#794237!important }
+h1,p { margin:0 }
+h1 { font:400 clamp(43px,11vw,64px)/.98 Georgia,serif; letter-spacing:-.052em; text-wrap:balance; }
+p { max-width:37ch; color:var(--muted); text-wrap:pretty; }
+small { color:var(--accent); font:700 10px/1.4 var(--sans); letter-spacing:.15em; }
+a { color:inherit }
+button { cursor:pointer;font:inherit;color:inherit }
+button:focus-visible,a:focus-visible { outline:2px solid var(--accent);outline-offset:4px }
+button:disabled { opacity:.35; cursor:default }
+header,.top,.bottom { position:fixed; left:50%; translate:-50%; z-index:3; width:min(100%,480px); background:var(--paper); }
+header { top:0;display:flex;gap:4px;padding:5px 22px 0; }
+header button { flex:1;height:15px;background:#dbd4c8;background-clip:content-box;border:0;padding:6px 0; }
+header button.done { background-color:#794237; }
+.top { top:20px;height:49px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:0 22px;border-bottom:1px solid var(--line); }
+.top button { justify-self:start;border:0;background:none;font-size:24px;width:44px;height:44px;text-align:left; }
+.top strong { justify-self:center;font:400 17px Georgia,serif;letter-spacing:.06em; }
+.top span { justify-self:end;color:var(--muted);font-size:11px;letter-spacing:.06em; }
+.bottom { bottom:0;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 22px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line); }
+.soundtrack,nav { display:flex;align-items:center;gap:8px; }
+.soundtrack { min-width:0; }
+.soundtrack button,nav button { border:1px solid var(--line);border-radius:30px;background:transparent;height:44px;min-width:44px;padding:0 9px; }
+.soundtrack button { font-size:12px;flex:none; }
+.soundtrack a { text-decoration:none;color:var(--muted);font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+nav { flex:none }
+nav button:last-child { color:var(--paper);background:var(--ink);border-color:var(--ink);padding:0 13px;font-size:13px;font-weight:700; }
+nav output { font-size:11px;color:var(--muted); }
+.template-cover,.media,.duo { display:grid;width:100%;grid-template-columns:1fr 1fr;gap:7px; }
+.template-cover { grid-template-columns:2fr 1fr;grid-template-rows:repeat(3,clamp(50px,8.7svh,75px)); }
+.template-tile,.media img,.duo img { width:100%;height:100%;object-fit:cover;display:block;border-radius:3px; }
+.tile1 { grid-row:span 3;object-position:50% 28%; }
+.tile2,.tile3,.tile4 { object-position:center 28%; }
+.media,.duo { height:clamp(110px,19svh,169px); }
+.media>* { min-height:0; }
+.contact>img { object-fit:contain;background:#242022; }
+.clip { position:relative;padding:0;border:0;background:#242022;min-width:0;border-radius:3px;overflow:hidden; }
+.clip span,.record span { position:absolute;bottom:6px;left:6px;border-radius:3px;background:#242018ed;color:#fff;padding:5px 7px;font-size:11px;z-index:1; }
+.portrait img { display:block;width:180px;height:clamp(115px,21svh,185px);object-fit:cover;object-position:50% 30%;border-radius:3px; }
+.portrait span { display:none; }
+.record { display:block;position:relative; }
+.record img { display:block;width:clamp(115px,19svh,170px);border-radius:3px; }
+.playlist { font-size:14px;font-weight:700;text-underline-offset:3px; }
+.stat { font:400 clamp(88px,25vw,132px)/.82 Georgia,serif;letter-spacing:-.095em;color:var(--accent); }
+.stat span,#card4 h1 span { font:700 .25em var(--sans);letter-spacing:.02em;margin-left:.4em; }
+.route { display:flex;gap:12px;align-items:center;color:var(--muted);font-size:13px; }
+.stacked { width:100%;border-block:1px solid var(--line);padding:12px 0;font-weight:700; }
+.stacked b { transform:rotate(-90deg); }
+#card4 h1 { font-size:clamp(67px,18vw,89px); }
+#timer { font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums; }
+#card8 p { font:17px/1.4 Georgia,serif;color:var(--ink); }
+#card8 em { display:inline-block;margin-top:8px;color:var(--accent); }
+dialog { max-width:min(92vw,440px);padding:12px;background:#242018;color:white;border:0;border-radius:8px; }
+dialog::backdrop { background:#191612d9 }
+dialog video { display:block;width:100%;max-height:72svh }
+dialog button { background:none;border:0;padding:8px }
+.preview-clip { position:absolute;inset:0;width:100%;height:100%;object-fit:cover }
+@media(max-height:730px){section{gap:13px;padding-top:79px}}
+
+:root { color-scheme:dark; --ink:#faf7ff; --muted:#ded8e5; --paper:#17151b; --line:#ffffff26; --accent:#d4c1ff; }
+body { background:#100f13; }
+main { box-shadow:0 0 60px #0007; }
+section { position:relative; isolation:isolate; overflow:hidden; padding-top:86px; gap:16px; }
+section[style] { --accent:#d4c1ff!important; }
+section > :not(.wrapped-motion) { position:relative; z-index:1; }
+section::after { content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#17151b22,#17151b00 18%,#17151bbb 39%,#17151b 66%); }
+.wrapped-motion { position:absolute;inset:35px 0 auto;width:100%;height:52%;object-fit:cover;object-position:center;opacity:.86;mix-blend-mode:screen;pointer-events:none; }
+h1 { font-family:"Spotify Mix Title",var(--sans);font-weight:800;font-size:clamp(41px,10.9vw,58px);letter-spacing:-.032em;line-height:1.02; }
+small { font-size:11px;letter-spacing:.12em; }
+p { font-size:16px;line-height:1.52; }
+header button { background-color:#ffffff38; }
+header button.done { background-color:#dfd3fb; }
+.top,.bottom,header { background:#17151bf5; }
+.top strong { font:750 14px var(--sans);letter-spacing:.06em; }
+#card1 .template-cover { display:block;aspect-ratio:720/657; width:min(100%,39.45svh);align-self:center; }
+.template-art,.template-tile { position:absolute;display:block;object-fit:cover;border-radius:1px; }
+.template-art { inset:0;width:100%;height:100%;border-radius:7px; }
+.template-tile { width:36%;height:39.5%;object-position:50% 29%; }
+.tile1 { left:23.8%;top:6.5%; }.tile2 { left:60.6%;top:17.7%; }
+.tile3 { left:4.8%;top:43%; }.tile4 { left:41.8%;top:52.5%; }
+#card1 h1 { color:#dabfff;font-size:clamp(49px,13.5vw,69px); }
+#card2 .stat,#card4 h1 { font-family:"Spotify Mix Title",var(--sans);font-weight:850;color:#ddcdff; }
+#card3 .route { border-color:#d6f69a55;color:#d6f69a; }
+#card8 p { font-family:var(--sans);font-size:16px;line-height:1.5; }
+.soundtrack button { color:#fff; }
+nav button:last-child { background:#eee4ff;color:#18141e;border-color:#eee4ff; }
+nav output { min-width:30px;text-align:center; }
+@media(max-height:730px){section{gap:13px;padding-top:79px}}
+
+html { scroll-snap-type:y proximity; }
+section { scroll-snap-align:start; min-height:100svh; padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+section + section { border-top:1px solid var(--line); }
+.bottom output { font-size:12px;color:var(--muted); }
+#coverPlay { padding:8px 15px;border-radius:22px;border:0;background:#eee4ff;color:#18141e;font-size:13px;font-weight:700;min-height:40px; }
+.scroll-hint { font-size:12px;color:var(--muted); }
+#card1 .template-cover { width:min(100%,34svh); }
+@media (prefers-reduced-motion:reduce) { html { scroll-snap-type:none; } }
+</style><main><div class="top"><button id="home" aria-label="Return to cover">‹</button><strong>K × S</strong><span aria-hidden="true">2026</span></div><header aria-label="Story chapters"></header>
+<section id="card1" style="--accent:#ff9fb0" ><small>KYLE × SEPY  /  09 DEC 2026</small><h1>Eight months<br>of us</h1><div class="template-cover"><img class="template-art" src="media/bd73e5284d49ebdd.jpg" alt=""><img class="template-tile tile1" src="media/8d8a30819844f21f.jpg" alt="Kyle and Sepy together"><img class="template-tile tile2" src="media/4d78bb7f45b2326c.jpg" alt="Kyle and Sepy together"><img class="template-tile tile3" src="media/f1faee3533cfad85.jpg" alt="Kyle and Sepy together"><img class="template-tile tile4" src="media/33e004e63a936f3d.jpg" alt="Kyle and Sepy together"></div><p>For Sepy Gallardo, from Kyle Christian Cabanig. Happy 8th monthsary, baby.</p><button type="button" id="coverPlay">▶ Play music</button><span class="scroll-hint">Scroll to continue ↓</span></section>
+<section id="card2" style="--accent:#aee3ff"><video class="wrapped-motion" aria-hidden="true" muted playsinline loop preload="none"></video><small>18 FEBRUARY  /  TIKTOK LIVE</small><div class="stat">3<span>PM</span></div><div class="route">Davao <b>↔</b> Ozamiz City</div><h1>The live I<br>stopped for</h1><p>I was in Davao, scrolling TikTok just because. You were in Ozamiz City, live on my screen. You were so pretty I stopped scrolling. Imagine if I’d missed you by a second, babe.</p></section>
+<section id="card3" style="--accent:#e4f99c"><video class="wrapped-motion" aria-hidden="true" muted playsinline loop preload="none"></video><small>09 APRIL  /  FIRST MEETING</small><div class="route stacked"><span>Ozamiz City</span><b>↓</b><span>Davao</span></div><h1>That little<br>jump</h1><p>I was so nervous waiting at the terminal. Then I saw you standing off to the side. You spotted me and started jumping. Babi, you were even cuter in person. I’d go back to that day just to see you do that again.</p></section>
+<section id="card4" style="--accent:#cfc1ff"><video class="wrapped-motion" aria-hidden="true" muted playsinline loop preload="none"></video><small>09 APRIL 2026  /  SHE SAID YES</small><h1>7:32 <span>PM</span></h1><div id="timer" aria-label="Time together"></div><div class="media"><button class="clip" data-clip="0"><img class="" src="media/d209f85aad148323.jpg" alt=""><span>▶ April 10 clip</span></button><img class="" src="media/4d78bb7f45b2326c.jpg" alt="Kyle and Sepy with a pink heart filter"></div><p>That night I asked you to be my girlfriend. You said yes. I love that I can tell you the exact minute I got to be your boyfriend.</p></section>
+<section id="card5" style="--accent:#ffc993"><video class="wrapped-motion" aria-hidden="true" muted playsinline loop preload="none"></video><small>THE MORNING I STILL THINK ABOUT</small><h1>Breakfast<br>and coffee</h1><div class="portrait"><img class="" src="media/f1faee3533cfad85.jpg" alt="Sepy smiling as Kyle holds her"><span>♡</span></div><p>You cooked me breakfast and made me coffee. I wonder if you knew what I was thinking that morning. I looked at you and thought, I want to marry this girl.</p></section>
+<section id="card6" style="--accent:#ffadc8"><video class="wrapped-motion" aria-hidden="true" muted playsinline loop preload="none"></video><small>OUR GREATEST HITS</small><h1>Us on repeat</h1><div class="media contact"><img class="" src="media/2d0e9ead387abae2.jpg" alt="Four Photo Booth poses together"><button class="clip" data-clip="1"><img class="" src="media/f13b13b2d5c9f6c6.jpg" alt=""><span>▶ Play our clip</span></button></div><p>On the phone, it’s “Kyle bayot, Kyle bayot, Kyle bayot.” Your usual? Sea salt coffee. Our routine? We talk, we fight, we’re okay, then we love love again. Unless we just lost in Mobile Legends. Then give it a minute.</p></section>
+<section id="card7" style="--accent:#c6e8ff"><video class="wrapped-motion" aria-hidden="true" muted playsinline loop preload="none"></video><small>OUR SONG  /  DANIEL PADILLA</small><h1>Can’t Help<br>Falling in Love</h1><a class="record" href="https://open.spotify.com/track/0lIgpfDFav7nkSXT0z2rzj" target="_blank" rel="noopener"><img class="" src="media/5b7919746f23958b.jpg" alt="Daniel Padilla’s official single cover"><span>▶ Open song</span></a><p>We made a whole playlist together, but my favorite thing to hear is still you saying, “Babi, I love you.”</p><a class="playlist" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/5gvDifYQ9jzMfZoDCz8FFL">Our Spotify playlist ↗</a></section>
+<section id="card8" style="--accent:#ffd1b8"><video class="wrapped-motion" aria-hidden="true" muted playsinline loop preload="none"></video><small>HAPPY 8TH MONTHSARY</small><h1>Dear Sepy,</h1><div class="duo"><img class="" src="media/33e004e63a936f3d.jpg" alt="Sepy kissing Kyle on the cheek"><img class="" src="media/4d78bb7f45b2326c.jpg" alt="Kyle and Sepy together with pink hearts"></div><p>Even on the days I feel low and tired, I love you with all my heart. These eight months with you have been the happiest I can remember. I look forward to the little things now, even just hearing your voice on the phone. Thank you for coming into my life, babi.<br><em>Palangga kaayo tika, Sepy.</em><br>Love, Kyle</p></section>
+<div class="bottom"><aside class="soundtrack" aria-label="Card soundtrack">
+<button id="musicToggle" type="button" aria-label="Play soundtrack" aria-pressed="false">▶</button>
+
+<audio id="soundtrack" preload="auto" loop></audio>
+</aside><output aria-label="Card number"></output></div></main>
+<dialog><button id="closeClip">Close ×</button><video controls playsinline preload="none"></video></dialog>
+
+<script type="text/plain" id="video0">media/79cd95656ad4669e.mp4</script>
+<script type="text/plain" id="video1">media/f372c8e5802191b2.mp4</script>
+<script type="text/plain" id="motion0">media/53244ce5817b2ccb.mp4</script>
+<script type="text/plain" id="still0">media/89cdb2b24ad856ae.jpg</script>
+<script type="text/plain" id="motion1">media/32ea58195847eb12.mp4</script>
+<script type="text/plain" id="still1">media/eb7bd5f671d70d6e.jpg</script>
+<script type="text/plain" id="motion2">media/55d53dbcd595a316.mp4</script>
+<script type="text/plain" id="still2">media/f7f51777132ad8f8.jpg</script>
+<script type="text/plain" id="motion3">media/1132c00f6126958f.mp4</script>
+<script type="text/plain" id="still3">media/7d11a5ca0fdc19c6.jpg</script>
+<script>
+const cards = [...document.querySelectorAll('section')];
+const motionPreview = new URLSearchParams(location.search).has('motion-preview');
+const progress = document.querySelector('header');
+const dialog = document.querySelector('dialog');
+const video = dialog.querySelector('video');
+const songs = [{"id": "0fqP1OK8UuiVK4WdsYCeY3", "title": "All My Life", "artist": "America", "preview": "https://p.scdn.co/mp3-preview/3ae0fcc5747f5a9e52a8124d6ff717486b56215b"}, {"id": "0CzUh3JUO4kXwilCaqAZWB", "title": "It Might Be You", "artist": "Michael Pangilinan", "preview": "https://p.scdn.co/mp3-preview/094e3b4a871f6a09a69158cbd5d9c667e20552ab"}, {"id": "1iphKsRTqRl7KZeOZwILGF", "title": "When I Met You", "artist": "APO Hiking Society", "preview": "https://p.scdn.co/mp3-preview/21495a2cc1384aa8f65c9f46a144552642b88647"}, {"id": "4SDTqAJrJANgAatAVakCPI", "title": "Mabagal", "artist": "Moira Dela Torre, Daniel Padilla", "preview": "https://p.scdn.co/mp3-preview/1b66f45a57fbeba1a9cd05f8d19488d8a85bf139"}, {"id": "1d8Gt5Ruvis73pDIqsbl9H", "title": "Panalangin", "artist": "Daniel Padilla", "preview": "https://p.scdn.co/mp3-preview/2c294d8eeba963bfad4ebda7240182eb82f4f67c"}, {"id": "5kqM2lbiX2slirLnrDSdCt", "title": "Awitin Mo, Isasayaw Ko", "artist": "VST & Company", "preview": "https://p.scdn.co/mp3-preview/bdc6dc42620f9383944fa31a9813ea461174c1c9"}, {"id": "0lIgpfDFav7nkSXT0z2rzj", "title": "Can’t Help Falling in Love", "artist": "Daniel Padilla", "preview": "https://p.scdn.co/mp3-preview/8467e345b0b3c46abf2506dbe2852c9e971a0915"}, {"id": "099FBvJsT5GQzmMNUi40uM", "title": "Kasama Kang Tumanda", "artist": "Daniel Padilla", "preview": "https://p.scdn.co/mp3-preview/64e850aa7461f47fb70352cba35c347561888b9d"}];
+const soundtrack = document.querySelector('#soundtrack');
+const musicToggle = document.querySelector('#musicToggle');
+let musicEnabled = false;
+
+function updateMusicButton() {
+  const playing = !soundtrack.paused;
+  musicToggle.textContent = playing ? 'Ⅱ' : '▶';
+  document.querySelector('#coverPlay').hidden = playing;
+  musicToggle.setAttribute('aria-label', playing ? 'Pause soundtrack' : 'Play soundtrack');
+  musicToggle.setAttribute('aria-pressed', String(playing));
+}
+
+function playSoundtrack() {
+  return soundtrack.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    musicEnabled = false;
+    updateMusicButton();
+  });
+}
+
+function selectSong(index) {
+  const song = songs[index];
+  soundtrack.pause();
+  soundtrack.src = song.preview;
+  musicToggle.title = soundtrack.paused ? 'Play music' : 'Pause music';
+  if (musicEnabled) playSoundtrack();
+}
+
+musicToggle.onclick = () => {
+  document.removeEventListener('click', startOnFirstTap);
+  musicEnabled = soundtrack.paused;
+  if (musicEnabled) {
+    if (soundtrack.ended) soundtrack.currentTime = 0;
+    playSoundtrack();
+  } else soundtrack.pause();
+};
+for (const event of ['play', 'pause', 'ended', 'error']) {
+  soundtrack.addEventListener(event, updateMusicButton);
+}
+
+let current = 0;
+const bars = cards.map((card, i) => {
+  const button = document.createElement('button');
+  button.setAttribute('aria-label', card.querySelector('h1').textContent);
+  button.onclick = () => jumpTo(i);
+  progress.append(button);
+  return button;
+});
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const startTime = performance.now();
+
+
+function show(i) {
+  cards[current].querySelector(".wrapped-motion")?.pause();
+  current = i;
+  selectSong(i);
+  if (motionPreview) {
+    document.querySelectorAll('.preview-clip').forEach(clip => { clip.pause(); clip.remove(); });
+    const tile = cards[i].querySelector('[data-clip]');
+    if (tile) {
+      const clip = document.createElement('video');
+      clip.className = 'preview-clip';
+      clip.muted = true;
+      clip.playsInline = true;
+      clip.src = document.querySelector('#video' + tile.dataset.clip).textContent;
+      tile.prepend(clip);
+      clip.play().catch(() => clip.remove());
+    }
+  }
+  bars.forEach((bar, index) => {
+    bar.classList.toggle('done', index <= i);
+    if (index === i) bar.setAttribute('aria-current', 'step');
+    else bar.removeAttribute('aria-current');
+  });
+  document.querySelector('output').textContent = (i + 1) + ' / ' + cards.length;
+  const visual = cards[i].querySelector('.wrapped-motion');
+  if (visual) {
+    const sample = [0,1,2,0,3,2,0,1][i];
+    visual.poster = document.querySelector('#still' + sample).textContent;
+    if (!reduceMotion.matches) {
+      if (!visual.getAttribute('src')) visual.src = document.querySelector('#motion' + sample).textContent;
+      visual.play().catch(() => {});
+    }
+  }
+}
+
+function jumpTo(i) {
+  cards[i].scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+}
+
+document.querySelector('#home').onclick = () => jumpTo(0);
+let scrollFrame;
+window.addEventListener('scroll', () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = null;
+    const midpoint = window.innerHeight * .5;
+    const i = cards.findIndex(card => {
+      const box = card.getBoundingClientRect();
+      return box.top <= midpoint && box.bottom > midpoint;
+    });
+    if (i >= 0 && i !== current) show(i);
+  });
+}, { passive:true });
+
+function updateClock() {
+  let seconds = Math.max(0, Math.floor((Date.now() - Date.parse('2026-04-09T19:32:00+08:00')) / 1000));
+  document.querySelector('#timer').textContent = Math.floor(seconds/86400)+'d  '+Math.floor(seconds/3600)%24+'h  '+Math.floor(seconds/60)%60+'m  '+seconds%60+'s together';
+}
+document.querySelectorAll('[data-clip]').forEach(button => {
+  button.onclick = () => {
+    video.src = document.querySelector('#video' + button.dataset.clip).textContent;
+    soundtrack.pause();
+    dialog.showModal();
+    video.play().catch(() => {});
+  };
+});
+document.querySelector('#closeClip').onclick = () => dialog.close();
+dialog.onclose = () => { video.pause(); video.removeAttribute('src'); video.load(); if (musicEnabled) playSoundtrack(); };
+updateClock();
+setInterval(updateClock, 1000);
+show(0);
+
+// Browsers that block audible autoplay unlock it on the first interaction.
+function startOnFirstTap(event) {
+  if (event.target.closest('#musicToggle, #coverPlay, dialog, [data-clip], a')) return;
+  document.removeEventListener('click', startOnFirstTap);
+  if (!soundtrack.paused) return;
+  musicEnabled = true;
+  playSoundtrack();
+}
+document.addEventListener('click', startOnFirstTap);
+document.querySelector('#coverPlay').onclick = () => {
+  document.removeEventListener('click', startOnFirstTap);
+  musicEnabled = true;
+  playSoundtrack();
+};
+musicEnabled = true;
+playSoundtrack();
+
+</script>
+</html>
